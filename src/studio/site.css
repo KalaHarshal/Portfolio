@@ -520,3 +520,319 @@ body:has(dialog[open]) {
     transition: none !important;
   }
 }
+/* Interactive work and experiments */
+.studio header {
+  background: color-mix(in srgb, var(--bg) 91%, transparent);
+  backdrop-filter: blur(18px);
+}
+.studio .hero {
+  padding-block: clamp(32px, 3.5vw, 52px);
+}
+.studio .hero p {
+  max-width: min(28em, 95%);
+}
+.studio .model {
+  background:
+    radial-gradient(var(--dot) 1px, transparent 1.2px) center/20px 20px,
+    radial-gradient(ellipse closest-side, #436bff1a, transparent);
+}
+.studio nav a {
+  position: relative;
+}
+.studio nav a:after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  height: 2px;
+  width: 100%;
+  background: var(--blue);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+.studio nav a:hover:after {
+  transform: scaleX(1);
+}
+.studio .actions .social {
+  border: 1px solid var(--line);
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+}
+.studio .views,
+.cardActions,
+.cardActions button,
+#lab .heading small,
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.views {
+  margin: -71px 0 31px auto;
+  width: fit-content;
+}
+.views [aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--blue);
+}
+.cardActions {
+  width: 100%;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 14px;
+}
+.studio .cardActions .links {
+  margin: 0;
+}
+.cardActions button {
+  font-size: 14px;
+  font-weight: 700;
+  gap: 4px;
+}
+.cards article.web {
+  border-radius: 20px;
+  background: var(--bg);
+}
+.cards article.compact,
+.rows article.web {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 104px 1fr minmax(220px, 30%);
+  align-items: center;
+  gap: 6px 28px;
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+.cards article.compact + .compact,
+.rows article + article {
+  margin-top: -28px;
+}
+:is(.rows article, article.compact) .cover {
+  grid-row: 1/4;
+  aspect-ratio: 1;
+}
+:is(.rows article, article.compact) .cover > svg {
+  width: 48%;
+}
+:is(.rows article, article.compact) .cover span {
+  display: none;
+}
+:is(.rows article, article.compact) :is(p, h3, small) {
+  grid-column: 2;
+  margin: 0;
+}
+:is(.rows article, article.compact) h3 {
+  font-size: 23px;
+}
+:is(.rows article, article.compact) .cardActions {
+  grid-column: 3;
+  grid-row: 1/4;
+  justify-content: flex-end;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.rows .cover img {
+  width: 140%;
+  max-width: none;
+  transform: translateX(-10%);
+}
+#lab .heading span {
+  color: var(--blue);
+}
+.experiment {
+  border-radius: 24px;
+  background: var(--soft);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 14px;
+  gap: 12px;
+  border: 1px solid var(--line);
+}
+.controls,
+.readout {
+  padding: clamp(16px, 3vw, 42px);
+}
+.experiment h3 {
+  margin: 0;
+  font-size: clamp(24px, 2.3vw, 34px);
+}
+.controls label {
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  padding: 12px 0;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+.controls input[type="checkbox"] {
+  appearance: none;
+  width: 42px;
+  height: 24px;
+  border-radius: 20px;
+  background: #8993a6;
+  cursor: pointer;
+  padding: 3px;
+}
+.controls input[type="checkbox"]:before {
+  display: block;
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.22s;
+}
+.controls input[type="checkbox"]:checked {
+  background: #2454ff;
+}
+.controls input[type="checkbox"]:checked:before {
+  transform: translateX(18px);
+}
+.readout {
+  background: #122367;
+  color: #fff;
+  border-radius: 16px;
+  background-image: radial-gradient(
+    ellipse at 110% 0%,
+    #365cf5,
+    transparent 72%
+  );
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.studio .readout :is(small, p) {
+  color: #dbe5ff;
+}
+.readout h3 {
+  margin: 6px 0 16px;
+  font-size: 34px;
+}
+.scores > div {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  grid-template-columns: 78px 1fr 45px;
+  margin: 12px 0;
+  font-size: 15px;
+}
+.scores strong {
+  text-align: right;
+}
+.track,
+.track div {
+  border-radius: 9px;
+  height: 10px;
+  background: #ffffff29;
+}
+.track div {
+  background: #91e6ff;
+  transition: width 0.35s;
+}
+.studio .source {
+  color: var(--blue);
+  margin-top: 20px;
+  font-size: 14px;
+}
+.sandbox {
+  padding: 18px;
+  background: var(--soft);
+  border-radius: 14px;
+  margin: 16px 0;
+}
+.sandbox p {
+  font-size: 14px;
+}
+.sandbox button,
+.studio select {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  max-width: 100%;
+}
+.studio .sandbox button {
+  background: #244bfa;
+  color: white;
+  margin: 4px;
+}
+.sandbox output {
+  display: block;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1040px) {
+  .studio nav {
+    gap: 17px;
+  }
+  .studio .views {
+    margin: 0 0 18px;
+  }
+  .studio #work .filters {
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 900px) {
+  .experiment {
+    grid-template-columns: 1fr;
+  }
+  .cards article.compact,
+  .rows article.web {
+    grid-template-columns: 72px 1fr;
+    gap: 8px 16px;
+  }
+  :is(.rows article, article.compact) .cardActions {
+    grid-column: 1/-1;
+    grid-row: auto;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+  .studio .cardActions .links {
+    gap: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .studio .actions .social {
+    display: none;
+  }
+  .studio .actions .btn {
+    flex: 1;
+    padding-inline: 5px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .experiment {
+    padding: 7px;
+  }
+  .cards article.compact + .compact,
+  .rows article + article {
+    margin-top: -8px;
+  }
+  .studio .cardActions,
+  .studio .cardActions .links {
+    gap: 10px;
+  }
+  .studio .cardActions :is(a, button) {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .studio .readout h3 {
+    font-size: 26px;
+  }
+  .scores > div {
+    gap: 6px;
+    grid-template-columns: 69px 1fr 38px;
+    font-size: 14px;
+  }
+}
+
+.controls input[type="range"] {
+  width: 100%;
+  accent-color: var(--blue);
+  cursor: pointer;
+}

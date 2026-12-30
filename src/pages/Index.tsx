@@ -16,7 +16,12 @@ import {
   MapPinned,
   Workflow,
   Plus,
+  FlaskConical,
+  LayoutGrid,
+  List,
 } from "lucide-react";
+import Lab from "../studio/Lab";
+import Try from "../studio/Try";
 import Cube from "../studio/Cube";
 import { github, projects, type Project } from "../studio/projects";
 import "@fontsource-variable/manrope";
@@ -24,7 +29,7 @@ import "@fontsource/ibm-plex-mono/latin-500.css";
 import "../studio/site.css";
 
 const email = "kalaharshal03@gmail.com";
-const sections = ["Work", "Experience", "About", "Contact"];
+const sections = ["Work", "ML lab", "Experience", "About", "Contact"];
 const filters = [
   "All",
   "Live demos",
@@ -55,7 +60,7 @@ function Header() {
           {sections.map((s) => (
             <a
               key={s}
-              href={"#" + s.toLowerCase()}
+              href={"#" + s.toLowerCase().replace("ml ", "")}
               onClick={() => setOpen(false)}
             >
               {s}
@@ -104,13 +109,16 @@ function Links({ project: p }: { project: Project }) {
   );
 }
 function Work() {
+  const [list, setList] = useState(false);
   const [filter, setFilter] = useState("All");
   const [selection, setSelection] = useState<Project | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const visible = projects.filter(
     (p) =>
       filter === "All" ||
-      (filter === "Live demos" ? p.demo : p.category === filter),
+      (filter === "Live demos"
+        ? p.demo || ["CITY", "Speech-To-Text"].includes(p.repo)
+        : p.category === filter),
   );
   useEffect(() => {
     if (selection) dialog.current?.showModal();
@@ -136,7 +144,25 @@ function Work() {
           </button>
         ))}
       </div>
-      <div className="cards">
+      <div className="views">
+        <button
+          className="icon"
+          aria-pressed={!list}
+          aria-label="Grid view"
+          onClick={() => setList(false)}
+        >
+          <LayoutGrid />
+        </button>
+        <button
+          className="icon"
+          aria-pressed={list}
+          aria-label="List view"
+          onClick={() => setList(true)}
+        >
+          <List />
+        </button>
+      </div>
+      <div className={list ? "cards rows" : "cards"}>
         {visible.map((p) => {
           const Icon =
             p.repo === "CITY"
@@ -145,7 +171,7 @@ function Work() {
                 ? Workflow
                 : Mic;
           return (
-            <article key={p.repo}>
+            <article key={p.repo} className={p.demo ? "web" : "compact"}>
               <button
                 className={"cover " + p.repo}
                 onClick={() => setSelection(p)}
@@ -171,7 +197,17 @@ function Work() {
               </h3>
               <p>{p.summary}</p>
               <small>{p.stack.slice(0, 3).join(" · ")}</small>
-              <Links project={p} />
+              <div className="cardActions">
+                <Links project={p} />
+                <button onClick={() => setSelection(p)}>
+                  {p.repo === "CITY"
+                    ? "Try workflow"
+                    : p.repo === "Speech-To-Text"
+                      ? "Try speech"
+                      : "Details"}{" "}
+                  <ArrowUpRight size={16} />
+                </button>
+              </div>
             </article>
           );
         })}
@@ -196,6 +232,7 @@ function Work() {
             <small>{selection.category}</small>
             <h2 id="project-title">{selection.title}</h2>
             <p>{selection.detail}</p>
+            <Try repo={selection.repo} />
             <small>{selection.stack.join(" · ")}</small>
             <Links project={selection} />
           </div>
@@ -268,21 +305,30 @@ export default function Index() {
             </h1>
             <h2>Full-stack developer</h2>
             <p>
-              I build web and mobile apps, from the screens people use to the
-              APIs and databases behind them.
+              I build web and mobile apps with React, Flutter and Python. I also
+              turn machine learning notebooks into experiments you can try.
             </p>
             <div className="actions">
               <a className="btn primary" href="#work">
                 Explore work <ArrowDown />
               </a>
-              <a className="btn secondaryBtn" href={github} {...external}>
-                <Github /> GitHub <ArrowUpRight />
+              <a className="btn secondaryBtn" href="#lab">
+                <FlaskConical /> Try ML lab
+              </a>
+              <a
+                className="icon social"
+                href={github}
+                {...external}
+                aria-label="GitHub profile"
+              >
+                <Github />
               </a>
             </div>
           </div>
           <Cube />
         </section>
         <Work />
+        <Lab />
         <section id="experience" className="split">
           <h2>Experience</h2>
           <div>

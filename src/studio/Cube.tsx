@@ -97,6 +97,8 @@ export default function Cube() {
     const el = canvas.current!;
     let angle = 0.69,
       target = angle,
+      startX = 0,
+      startY = 0,
       pitch = 0.52,
       frame = 0,
       drag: PointerEvent | null = null;
@@ -112,6 +114,8 @@ export default function Cube() {
       draw();
     };
     el.onpointerdown = (e) => {
+      startX = e.clientX;
+      startY = e.clientY;
       drag = e;
       el.setPointerCapture(e.pointerId);
     };
@@ -125,13 +129,21 @@ export default function Cube() {
       drag = e;
       draw();
     };
+    el.onpointerup = (e) => {
+      if (Math.hypot(startX - e.clientX, startY - e.clientY) < 5)
+        turn.current();
+    };
     el.onlostpointercapture = () => {
       drag = null;
     };
     draw();
     return () => {
       cancelAnimationFrame(frame);
-      el.onpointerdown = el.onpointermove = el.onlostpointercapture = null;
+      el.onpointerup =
+        el.onpointerdown =
+        el.onpointermove =
+        el.onlostpointercapture =
+          null;
     };
   }, []);
   return (
