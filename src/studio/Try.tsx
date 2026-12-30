@@ -83,8 +83,8 @@ function Speech() {
     </div>
   );
 }
-function City() {
-  const [issue, choose] = useState("Pothole");
+function City({ initial }: { initial: string }) {
+  const [issue, choose] = useState(initial);
   const [stage, advance] = useState(0);
   return (
     <div className="sandbox">
@@ -114,9 +114,15 @@ function City() {
     </div>
   );
 }
-export default function Try({ repo }: { repo: string }) {
+export default function Try({
+  repo,
+  initial,
+}: {
+  repo: string;
+  initial: string;
+}) {
   return repo === "CITY" ? (
-    <City />
+    <City initial={initial} />
   ) : repo === "Speech-To-Text" ? (
     <Speech />
   ) : null;

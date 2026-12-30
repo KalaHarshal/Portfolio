@@ -836,3 +836,302 @@ body:has(dialog[open]) {
   accent-color: var(--blue);
   cursor: pointer;
 }
+
+/* Featured civic reporting demo */
+.studio .hero {
+  grid-template-columns: 53% 47%;
+  padding-block: clamp(48px, 6vw, 92px);
+}
+.studio .hero h1 {
+  font-size: clamp(46px, 6.7vw, 94px);
+  letter-spacing: -0.065em;
+}
+.studio .hero p {
+  max-width: min(90%, 27em);
+  font-size: clamp(16px, 1.28vw, 19px);
+}
+.studio nav [aria-current] {
+  color: var(--blue);
+}
+.studio nav [aria-current]:after {
+  transform: scaleX(1);
+}
+.atlas {
+  padding: 10px 10px 0;
+  background: #102866;
+  color: #fff;
+  border-radius: 27px;
+  box-shadow: 0 22px 50px -25px #12317f70;
+}
+.mapArt {
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.36;
+  border-radius: 19px;
+  overflow: hidden;
+  color: #101c3a;
+}
+.mapArt > svg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.mapTitle,
+.sampleLabel,
+.ticket,
+.mapFooter,
+.mapFooter button,
+.ticket b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.mapTitle,
+.sampleLabel,
+.ticket {
+  position: absolute;
+  background: white;
+  box-shadow: 0 6px 20px #26395718;
+}
+.mapTitle,
+.sampleLabel {
+  top: 16px;
+  border-radius: 12px;
+  padding: 8px 13px;
+}
+.mapTitle {
+  left: 16px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #2349e6;
+}
+.sampleLabel {
+  right: 16px;
+  font:
+    500 11px "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.02em;
+}
+.studio .pin {
+  position: absolute;
+  border: 3px solid white;
+  width: 42px;
+  height: 42px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 4px 9px #12276038;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+}
+.studio .pin[aria-pressed="true"] {
+  transform: translate(-50%, -50%) scale(1.18);
+  outline: 7px solid #ffffff70;
+}
+.studio .pin:hover {
+  color: white;
+  transform: translate(-50%, -50%) scale(1.2);
+}
+.studio .pin:focus-visible {
+  outline: 3px solid #111;
+}
+.ticket {
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  border-radius: 14px;
+  justify-content: space-between;
+  padding: 14px 18px;
+}
+.studio .ticket small {
+  display: block;
+  color: #425470;
+  font-size: 12px;
+}
+.ticket b {
+  font-size: 13px;
+}
+.mapFooter {
+  justify-content: space-between;
+  padding: 14px 10px;
+  font-size: 13px;
+}
+.mapFooter span {
+  color: #cfddff;
+}
+.studio .mapFooter button {
+  font-weight: 750;
+  color: white;
+}
+.mapFooter button:hover {
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticket,
+  .detail {
+    animation: arrive 0.28s ease-out;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0.2;
+      transform: translateY(9px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+.studio .cvLink {
+  margin-top: 24px;
+  color: var(--blue);
+  font-size: 15px;
+}
+.timeline {
+  border-left: 1px solid var(--line);
+  padding-left: 35px;
+}
+.timeline article {
+  position: relative;
+}
+.timeline article:before {
+  content: "";
+  position: absolute;
+  left: -41px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-top: 7px;
+  background: var(--blue);
+  box-shadow: 0 0 0 5px var(--soft);
+}
+.timeline article:first-child:before {
+  background: #16a16e;
+}
+.timeline strong {
+  color: var(--blue);
+}
+.timeline li {
+  list-style: disc;
+  margin: 14px 0 0 17px;
+  color: var(--sub);
+  line-height: 1.75;
+  padding-left: 4px;
+}
+.timeline li::marker {
+  color: var(--blue);
+}
+.studio #about h3:not(:first-child) {
+  margin-top: 38px;
+  margin-bottom: 18px;
+}
+#about details {
+  margin-top: 14px;
+}
+#about summary {
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--blue);
+}
+#about dl > div,
+.credentials li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+#about dt {
+  min-width: 128px;
+  font-weight: 750;
+}
+#about dd {
+  color: var(--sub);
+}
+.credentials li {
+  justify-content: space-between;
+}
+.credentials small {
+  white-space: nowrap;
+}
+@media (max-width: 1020px) {
+  .mapArt {
+    aspect-ratio: 1.04;
+  }
+  .mapFooter {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  .ticket {
+    padding: 11px 12px;
+    font-size: 14px;
+  }
+  .ticket b {
+    font-size: 12px;
+  }
+  .studio .hero .actions {
+    gap: 6px;
+  }
+  .studio .hero .btn {
+    padding-inline: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .studio .hero {
+    grid-template-columns: 100%;
+    padding-block: 38px;
+  }
+  .studio .hero h1 {
+    font-size: min(13.3vw, 76px);
+  }
+  .studio .hero p {
+    max-width: 100%;
+  }
+  .mapArt {
+    aspect-ratio: 1.25;
+    min-height: 270px;
+  }
+  .atlas {
+    padding: 7px 7px 0;
+    border-radius: 23px;
+  }
+  .ticket {
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+  }
+  .mapTitle,
+  .sampleLabel {
+    top: 10px;
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  .mapTitle {
+    left: 10px;
+  }
+  .sampleLabel {
+    right: 10px;
+  }
+  .mapFooter {
+    padding: 13px 6px;
+  }
+  .mapFooter span {
+    max-width: 65%;
+  }
+  .timeline {
+    margin-left: 7px;
+    padding-left: 22px;
+  }
+  .timeline article:before {
+    left: -28px;
+  }
+  #about dl > div,
+  .credentials li {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  #about dt {
+    width: 100%;
+  }
+}

@@ -5,7 +5,6 @@ import {
   ArrowDown,
   Check,
   Copy,
-  FileText,
   Github,
   Linkedin,
   Menu,
@@ -22,7 +21,8 @@ import {
 } from "lucide-react";
 import Lab from "../studio/Lab";
 import Try from "../studio/Try";
-import Cube from "../studio/Cube";
+import CityPreview from "../studio/CityPreview";
+import Background from "../studio/Background";
 import { github, projects, type Project } from "../studio/projects";
 import "@fontsource-variable/manrope";
 import "@fontsource/ibm-plex-mono/latin-500.css";
@@ -37,6 +37,24 @@ const filters = [
 ];
 const external = { target: "_blank", rel: "noopener noreferrer" };
 function Header() {
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    const nodes = Array.from(
+      document.querySelectorAll<HTMLElement>("main section[id],footer"),
+    );
+    const update = () =>
+      setActive(
+        window.scrollY + innerHeight >=
+          document.documentElement.scrollHeight - 2
+          ? "contact"
+          : (nodes
+              .filter((n) => n.getBoundingClientRect().top < innerHeight * 0.35)
+              .pop()?.id ?? ""),
+      );
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(
     () => localStorage.getItem("studio") === "dark",
@@ -60,6 +78,11 @@ function Header() {
           {sections.map((s) => (
             <a
               key={s}
+              aria-current={
+                active === s.toLowerCase().replace("ml ", "")
+                  ? "location"
+                  : undefined
+              }
               href={"#" + s.toLowerCase().replace("ml ", "")}
               onClick={() => setOpen(false)}
             >
@@ -108,10 +131,18 @@ function Links({ project: p }: { project: Project }) {
     </div>
   );
 }
-function Work() {
+function Work({
+  issue,
+  selection,
+  setSelection,
+}: {
+  selection: Project | null;
+  issue: string;
+  setSelection: (p: Project | null) => void;
+}) {
   const [list, setList] = useState(false);
   const [filter, setFilter] = useState("All");
-  const [selection, setSelection] = useState<Project | null>(null);
+
   const dialog = useRef<HTMLDialogElement>(null);
   const visible = projects.filter(
     (p) =>
@@ -232,7 +263,7 @@ function Work() {
             <small>{selection.category}</small>
             <h2 id="project-title">{selection.title}</h2>
             <p>{selection.detail}</p>
-            <Try repo={selection.repo} />
+            <Try initial={issue} repo={selection.repo} />
             <small>{selection.stack.join(" · ")}</small>
             <Links project={selection} />
           </div>
@@ -290,6 +321,8 @@ function Contact() {
   );
 }
 export default function Index() {
+  const [issue, setIssue] = useState("Pothole");
+  const [selection, setSelection] = useState<Project | null>(null);
   return (
     <div className="studio" id="top">
       <Header />
@@ -298,15 +331,16 @@ export default function Index() {
           <div>
             <small className="location">
               <i />
-              Solapur, India
+              Solapur, India · WIT ’27
             </small>
             <h1>
               Harshal Kala<span>.</span>
             </h1>
             <h2>Full-stack developer</h2>
             <p>
-              I build web and mobile apps with React, Flutter and Python. I also
-              turn machine learning notebooks into experiments you can try.
+              I build web and mobile apps with React, Flutter and Python. My
+              projects help people report civic issues, track job applications
+              and book vendors over WhatsApp.
             </p>
             <div className="actions">
               <a className="btn primary" href="#work">
@@ -325,65 +359,16 @@ export default function Index() {
               </a>
             </div>
           </div>
-          <Cube />
+          <CityPreview
+            open={(choice) => {
+              setIssue(choice);
+              setSelection(projects.find((p) => p.repo === "CITY")!);
+            }}
+          />
         </section>
-        <Work />
+        <Work issue={issue} selection={selection} setSelection={setSelection} />
         <Lab />
-        <section id="experience" className="split">
-          <h2>Experience</h2>
-          <div>
-            {[
-              [
-                "Softcadd",
-                "Full Stack Developer Intern",
-                "Dec 2026 – Present",
-                "I work on business listings and booking flows, test forms and navigation, and build responsive interfaces with React and Django.",
-              ],
-              [
-                "Bluestock Fintech",
-                "Software Development Intern",
-                "May – Jun 2025",
-                "I built a React dashboard that pulled IPO data from REST APIs and presented it in responsive charts and tables.",
-              ],
-            ].map(([org, title, date, description]) => (
-              <article key={org}>
-                <small>{date}</small>
-                <h3>{org}</h3>
-                <strong>{title}</strong>
-                <p>{description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section className="split" id="about">
-          <div>
-            <h2>About me</h2>
-            <img
-              src="/profile.jpeg"
-              width="156"
-              height="166"
-              loading="lazy"
-              alt="Harshal Kala"
-            />
-          </div>
-          <div>
-            <h3>Computer Science & Engineering</h3>
-            <small>Walchand Institute of Technology, Solapur · 2023–2027</small>
-            <p>
-              I’m a final-year student interested in the details that make
-              software useful. For CiTY, that meant thinking through both sides
-              of a report, from a resident sharing a location to a field worker
-              uploading proof of a repair.
-            </p>
-            <p>
-              I work with React, TypeScript and Flutter on the frontend, and
-              Node.js, Python, PostgreSQL and MongoDB on the backend.
-            </p>
-            <a href="/resume.pdf" {...external}>
-              <FileText /> View résumé <ArrowUpRight />
-            </a>
-          </div>
-        </section>
+        <Background />
       </main>
       <Contact />
     </div>

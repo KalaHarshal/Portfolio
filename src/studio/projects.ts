@@ -19,7 +19,7 @@ export const projects: Project[] = [
     summary:
       "A job tracker that keeps each application, tailored résumé and follow-up together.",
     detail:
-      "Open a sample role, compare skills and edit a copy in Résumé Studio. The public demo saves changes in your browser. The local version adds a Chrome extension and a worker that syncs job feeds and sends reminders.",
+      "A Kanban board tracks applications. FastAPI links each job to its saved résumé versions in PostgreSQL. Weighted keyword matching highlights gaps across skills, projects and experience. In the local setup, Ollama drafts bullets from examples for review before LaTeX export.",
   },
   {
     title: "Flex Fitness Club",
@@ -41,7 +41,7 @@ export const projects: Project[] = [
     summary:
       "One-to-one messaging with live updates, image sharing and an AI chat assistant.",
     detail:
-      "Socket.IO delivers messages between connected users. Cloudinary handles photos, and the Express API manages accounts and email verification. Sign-in is required to chat.",
+      "Socket.IO synchronizes messages, online status and read receipts. JWT handles authentication and Cloudinary stores shared media. The OpenAI integration streams replies and includes earlier messages for follow-up questions. Sign-in is required to chat.",
   },
   {
     title: "AI UI Generator",
@@ -58,10 +58,10 @@ export const projects: Project[] = [
     title: "CiTY",
     repo: "CITY",
     category: "Mobile",
-    stack: ["Flutter", "Dart", "Firebase"],
+    stack: ["Flutter", "Firebase", "React", "Google Maps"],
     summary: "A civic reporting app that connects residents and field workers.",
     detail:
-      "Residents submit a photo and location. Field workers can update the task and attach a completion photo. Firebase keeps both sides in sync. Built for Smart India Hackathon 2025.",
+      "Residents submit photos and GPS locations in Flutter and receive push notifications as reports change. Officials locate reports on a React dashboard with Google Maps. Firebase Authentication separates resident and staff permissions, and field workers can upload completion photos.",
   },
   {
     title: "CodeCompass",
