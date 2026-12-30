@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import Lab from "../studio/Lab";
 import Try from "../studio/Try";
-import CityPreview from "../studio/CityPreview";
+import Curve from "../studio/Curve";
 import Background from "../studio/Background";
 import { github, projects, type Project } from "../studio/projects";
 import "@fontsource-variable/manrope";
@@ -132,12 +132,11 @@ function Links({ project: p }: { project: Project }) {
   );
 }
 function Work({
-  issue,
   selection,
   setSelection,
 }: {
   selection: Project | null;
-  issue: string;
+
   setSelection: (p: Project | null) => void;
 }) {
   const [list, setList] = useState(false);
@@ -263,7 +262,7 @@ function Work({
             <small>{selection.category}</small>
             <h2 id="project-title">{selection.title}</h2>
             <p>{selection.detail}</p>
-            <Try initial={issue} repo={selection.repo} />
+            <Try initial="Pothole" repo={selection.repo} />
             <small>{selection.stack.join(" · ")}</small>
             <Links project={selection} />
           </div>
@@ -321,7 +320,6 @@ function Contact() {
   );
 }
 export default function Index() {
-  const [issue, setIssue] = useState("Pothole");
   const [selection, setSelection] = useState<Project | null>(null);
   return (
     <div className="studio" id="top">
@@ -338,9 +336,8 @@ export default function Index() {
             </h1>
             <h2>Full-stack developer</h2>
             <p>
-              I build web and mobile apps with React, Flutter and Python. My
-              projects help people report civic issues, track job applications
-              and book vendors over WhatsApp.
+              I build web and mobile apps with React and Flutter, and the APIs
+              behind them with Python and Node.js.
             </p>
             <div className="actions">
               <a className="btn primary" href="#work">
@@ -359,14 +356,9 @@ export default function Index() {
               </a>
             </div>
           </div>
-          <CityPreview
-            open={(choice) => {
-              setIssue(choice);
-              setSelection(projects.find((p) => p.repo === "CITY")!);
-            }}
-          />
+          <Curve />
         </section>
-        <Work issue={issue} selection={selection} setSelection={setSelection} />
+        <Work selection={selection} setSelection={setSelection} />
         <Lab />
         <Background />
       </main>

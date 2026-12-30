@@ -2,7 +2,7 @@
 
 [Portfolio](https://portfolio-harshalkala.vercel.app/) · [GitHub](https://github.com/KalaHarshal)
 
-A responsive React and TypeScript portfolio with an interactive CiTY map, filterable project gallery, keyboard-accessible project dialogs and saved light or dark preferences.
+A responsive React and TypeScript portfolio with an interactive 3D curve explorer, filterable project gallery, keyboard-accessible project dialogs and saved light or dark preferences.
 
 ## Development
 
